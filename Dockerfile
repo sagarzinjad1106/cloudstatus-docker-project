@@ -1,10 +1,16 @@
-FROM ubuntu
 
-RUN apt-get update
-RUN apt-get install -y python3-flask
+FROM python:3.12-slim
 
-COPY app.py /opt/app.py
+WORKDIR /app
 
-ENV FLASK_APP=/opt/app.py
+COPY requirements.txt .
 
-ENTRYPOINT ["flask", "run", "--host=0.0.0.0"]
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+EXPOSE 5000
+
+ENV PORT=5000
+
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--access-logfile", "-", "app:app"]

@@ -1,70 +1,173 @@
-# Simple Web Application
+# CloudStatus – Flask Application with Docker
 
-A minimal [Python Flask](https://flask.palletsprojects.com/) web application used as the demo app in the [KodeKloud Docker for Beginners](https://kodekloud.com/courses/docker-for-the-absolute-beginner-hands-on/) course.
+## 1. Project Overview
 
-The app exposes two routes:
+CloudStatus is a simple web-based infrastructure monitoring dashboard developed using Python Flask and Docker.
 
-| Route | Response |
-|---|---|
-| `/` | `Welcome!` |
-| `/how-are-you` | `I am good, how about you?` |
+The application displays simulated server metrics such as CPU usage, memory usage, disk usage, and application uptime.
 
-## Run manually (without Docker)
+This project demonstrates basic Docker containerization and deployment of a Python Flask application.
 
-These steps assume a fresh machine.
+## 2. Technologies Used
 
-1. Select an OS - Ubuntu
+- Python 3.12
+- Flask 3.1.3
+- Gunicorn 23.0.0
+- Docker
+- HTML5
+- CSS3
+- Git and GitHub
 
-2. Update the package index:
+## 3. Project Features
 
-   ```bash
-   sudo apt-get update
-   ```
+- Simple infrastructure monitoring dashboard
+- Server health status
+- CPU usage display
+- Memory usage display
+- Disk usage display
+- Application uptime
+- Health check API
+- Server status JSON API
+- Docker container deployment
 
-3. Install Flask (this also pulls in Python 3):
+Note: Server metrics are simulated demo values and are not collected from actual infrastructure.
 
-   ```bash
-   sudo apt-get install -y python3-flask
-   ```
+## 4. Project Structure
 
-4. Set the Flask app environment variable:
-
-   ```bash
-   export FLASK_APP=app.py
-   ```
-
-5. Start the application:
-
-   ```bash
-   flask run --host=0.0.0.0
-   ```
-
-Then open `http://localhost:5000` and `http://localhost:5000/how-are-you` in a browser.
-
-## Run with Docker
-
-```bash
-git clone https://github.com/mmumshad/simple-webapp-flask.git
-cd simple-webapp-flask
-docker build -t simple-webapp-flask .
-docker run -p 5000:5000 simple-webapp-flask
+```text
+cloudstatus-docker-project/
+├── app.py
+├── requirements.txt
+├── Dockerfile
+├── .dockerignore
+├── README.md
+├── LICENSE
+├── templates/
+│   └── index.html
+├── static/
+│   └── style.css
+└── screenshots/
 ```
 
-Then open `http://localhost:5000` and `http://localhost:5000/how-are-you` in a browser.
-
-## The Dockerfile
+## 5. Dockerfile
 
 ```dockerfile
-FROM ubuntu
+FROM python:3.12-slim
 
-RUN apt-get update
-RUN apt-get install -y python3-flask
+WORKDIR /app
 
-COPY app.py /opt/app.py
+COPY requirements.txt .
 
-ENV FLASK_APP=/opt/app.py
+RUN pip install --no-cache-dir -r requirements.txt
 
-ENTRYPOINT ["flask", "run", "--host=0.0.0.0"]
+COPY . .
+
+EXPOSE 5000
+
+ENV PORT=5000
+
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--access-logfile", "-", "app:app"]
 ```
 
-Each instruction mirrors one of the manual steps above — making it easy to see how a Dockerfile is just an automated install script.
+## 6. Installation and Deployment
+
+### Step 1: Clone Repository
+
+```bash
+git clone YOUR_FORKED_REPOSITORY_URL
+cd cloudstatus-docker-project
+```
+
+### Step 2: Build Docker Image
+
+```bash
+docker build -t cloudstatus-app:1.1 .
+```
+
+### Step 3: Run Docker Container
+
+```bash
+docker run -d --name cloudstatus-container -p 5000:5000 cloudstatus-app:1.1
+```
+
+### Step 4: Verify Container
+
+```bash
+docker ps
+```
+
+### Step 5: View Container Logs
+
+```bash
+docker logs cloudstatus-container
+```
+
+## 7. Application Testing
+
+Open the following URLs in a browser:
+
+- Dashboard: http://localhost:5000
+- Health API: http://localhost:5000/health
+- Server Status API: http://localhost:5000/api/status
+
+Expected health response:
+
+```json
+{
+  "status": "healthy",
+  "application": "CloudStatus",
+  "message": "Application is running successfully"
+}
+```
+
+## 8. Docker Commands Used
+
+| Command | Purpose |
+|---|---|
+| docker --version | Check Docker version |
+| docker images | List Docker images |
+| docker build | Build Docker image |
+| docker run | Run a container |
+| docker ps | List running containers |
+| docker ps -a | List all containers |
+| docker logs | View container logs |
+| docker stop | Stop a container |
+| docker rm | Remove a container |
+
+## 9. Problems Faced and Solutions
+
+### Problem 1: Flask Development Server Warning
+
+**Issue:** Flask displayed a warning that its development server should not be used for production deployment.
+
+**Solution:** Updated the application startup command to use Gunicorn as the WSGI server.
+
+### Problem 2: Docker Container Port Access
+
+**Issue:** The application needs to be accessible outside the container.
+
+**Solution:** Configured Docker port mapping using `-p 5000:5000` and Flask/Gunicorn binding to `0.0.0.0`.
+
+## 10. Learning Outcomes
+
+- Understanding Docker images and containers
+- Writing a Dockerfile
+- Building and running Docker images
+- Container port mapping
+- Deploying a Flask application using Docker
+- Viewing and troubleshooting container logs
+- Using Git and GitHub for version control
+
+## 11. Original Open Source Repository
+
+This project was developed by forking the following open-source Flask repository:
+
+https://github.com/sagarzinjad1106/cloudstatus-docker-project
+
+The original repository and its license are retained for attribution.
+
+## 12. Author
+
+Sagar Zinjad
+
+Cloud Intern Assignment – Flask Application Deployment using Docker

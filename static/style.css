@@ -1,0 +1,97 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #253047;
+}
+
+header {
+    background: #ffffff;
+    padding: 25px 8%;
+    border-bottom: 1px solid #ddd;
+}
+
+header h1 {
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.server {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.healthy {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 20px 0 30px;
+}
+
+.card, .uptime, .api {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #2563eb;
+    margin-top: 15px;
+}
+
+.uptime p {
+    margin-top: 12px;
+    font-size: 22px;
+}
+
+.api a {
+    color: #2563eb;
+}
+
+.api p {
+    margin-top: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+@media (max-width: 650px) {
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .server {
+        gap: 15px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

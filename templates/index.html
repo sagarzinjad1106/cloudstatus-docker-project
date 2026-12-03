@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudStatus Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>CloudStatus</h1>
+        <p>Infrastructure Monitoring Dashboard</p>
+    </header>
+
+    <main>
+        <section class="server">
+            <div>
+                <h2>Cloud Server</h2>
+                <p>Server ID: CloudStatus-Server</p>
+            </div>
+            <span class="healthy">● Healthy</span>
+        </section>
+
+        <h2>Server Metrics</h2>
+
+        <section class="metrics">
+            <div class="card">
+                <h3>CPU Usage</h3>
+                <p>{{ metrics.cpu }}%</p>
+            </div>
+
+            <div class="card">
+                <h3>Memory Usage</h3>
+                <p>{{ metrics.memory }}%</p>
+            </div>
+
+            <div class="card">
+                <h3>Disk Usage</h3>
+                <p>{{ metrics.disk }}%</p>
+            </div>
+        </section>
+
+        <section class="uptime">
+            <h2>Application Uptime</h2>
+            <p>{{ uptime }} seconds</p>
+        </section>
+
+        <section class="api">
+            <h3>Health Check API</h3>
+            <p>Endpoint: <a href="/health">/health</a></p>
+            <p>JSON API: <a href="/api/status">/api/status</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>CloudStatus | Built with Python Flask & Docker</p>
+    </footer>
+
+</body>
+</html>
