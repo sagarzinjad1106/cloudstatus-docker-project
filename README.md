@@ -74,7 +74,7 @@ CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--access-logfile",
 ### Step 1: Clone Repository
 
 ```bash
-git clone YOUR_FORKED_REPOSITORY_URL
+git clone https://github.com/sagarzinjad1106/cloudstatus-docker-project
 cd cloudstatus-docker-project
 ```
 
@@ -162,7 +162,7 @@ Expected health response:
 
 This project was developed by forking the following open-source Flask repository:
 
-https://github.com/sagarzinjad1106/cloudstatus-docker-project
+https://github.com/mmumshad/simple-webapp-flask
 
 The original repository and its license are retained for attribution.
 
